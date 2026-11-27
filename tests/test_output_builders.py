@@ -5,23 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from lupaxa.favicon_generator.output import (
-    build_html,
-    build_manifest,
-    url_for,
-    write_html,
-    write_manifest,
-)
+from lupaxa.favicon_generator.output import build_html, build_manifest, url_for, write_html, write_manifest
 
 
 def test_build_html_includes_core_tags() -> None:
-    html = build_html(
-        prefix="icons/",
-        theme_colour="#112233",
-        include_svg=True,
-        include_ico=True,
-        include_manifest=True,
-    )
+    html = build_html(prefix="icons/", theme_colour="#112233", include_svg=True, include_ico=True, include_manifest=True)
     assert 'rel="icon" href="icons/favicon.svg"' in html
     assert 'href="icons/favicon.ico"' in html
     assert 'sizes="32x32"' in html
@@ -31,13 +19,7 @@ def test_build_html_includes_core_tags() -> None:
 
 
 def test_build_manifest_icons() -> None:
-    raw = build_manifest(
-        prefix="",
-        name="Demo",
-        short_name="Demo",
-        theme_colour="#112233",
-        background_colour="#112233",
-    )
+    raw = build_manifest(prefix="", name="Demo", short_name="Demo", theme_colour="#112233", background_colour="#112233")
     data = json.loads(raw)
     assert data["name"] == "Demo"
     purposes = {icon["purpose"] for icon in data["icons"]}
@@ -52,13 +34,7 @@ def test_url_for_without_and_with_prefix() -> None:
 
 
 def test_build_html_omits_optional_links() -> None:
-    html = build_html(
-        prefix="",
-        theme_colour="#ABCDEF",
-        include_svg=False,
-        include_ico=False,
-        include_manifest=False,
-    )
+    html = build_html(prefix="", theme_colour="#ABCDEF", include_svg=False, include_ico=False, include_manifest=False)
     assert "favicon.svg" not in html
     assert "favicon.ico" not in html
     assert "site.webmanifest" not in html

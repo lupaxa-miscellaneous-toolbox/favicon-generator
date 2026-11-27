@@ -7,12 +7,7 @@ import pytest
 from lupaxa.favicon_generator.cli import main
 
 
-def test_main_happy_path_png(
-    png_source: Path,
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
+def test_main_happy_path_png(png_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     out = tmp_path / "favicons"
     monkeypatch.setattr(
         "sys.argv",
@@ -36,9 +31,7 @@ def test_main_happy_path_png(
     assert not (out / "favicon.svg").exists()
 
 
-def test_main_no_optional_outputs(
-    png_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_main_no_optional_outputs(png_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     out = tmp_path / "favicons"
     monkeypatch.setattr(
         "sys.argv",
@@ -60,26 +53,14 @@ def test_main_no_optional_outputs(
     assert not list(out.glob("*.html"))
 
 
-def test_main_missing_source(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    monkeypatch.setattr(
-        "sys.argv",
-        ["favicon-generator", str(tmp_path / "nope.png"), "-o", str(tmp_path / "o")],
-    )
+def test_main_missing_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setattr("sys.argv", ["favicon-generator", str(tmp_path / "nope.png"), "-o", str(tmp_path / "o")])
     assert main() == 1
     err = capsys.readouterr().err
     assert err.startswith("Error:")
 
 
-def test_main_bad_padding(
-    png_source: Path,
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
+def test_main_bad_padding(png_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     monkeypatch.setattr(
         "sys.argv",
         [
@@ -95,12 +76,7 @@ def test_main_bad_padding(
     assert "padding" in capsys.readouterr().err.lower()
 
 
-def test_main_bad_theme_colour(
-    png_source: Path,
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
+def test_main_bad_theme_colour(png_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     monkeypatch.setattr(
         "sys.argv",
         [

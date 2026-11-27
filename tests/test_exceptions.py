@@ -2,11 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from lupaxa.favicon_generator.exceptions import (
-    FaviconGeneratorError,
-    InputError,
-    OutputError,
-)
+from lupaxa.favicon_generator.exceptions import FaviconGeneratorError, InputError, OutputError
 
 
 def test_exception_hierarchy() -> None:

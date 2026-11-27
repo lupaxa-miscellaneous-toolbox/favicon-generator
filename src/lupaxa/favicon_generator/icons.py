@@ -27,8 +27,4 @@ MASKABLE_ICON: Final[IconSpec] = IconSpec("icon-maskable-512.png", 512, 512)
 # so the logo stays inside the Android safe zone (~80% of the canvas).
 MASKABLE_EXTRA_PADDING: Final[float] = 0.1
 
-ICO_SIZES: Final[tuple[tuple[int, int], ...]] = (
-    (16, 16),
-    (32, 32),
-    (48, 48),
-)
+ICO_SIZES: Final[tuple[tuple[int, int], ...]] = ((16, 16), (32, 32), (48, 48))

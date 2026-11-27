@@ -1,11 +1,6 @@
 from __future__ import annotations
 
-from lupaxa.favicon_generator.icons import (
-    ICO_SIZES,
-    MASKABLE_EXTRA_PADDING,
-    MASKABLE_ICON,
-    PNG_ICONS,
-)
+from lupaxa.favicon_generator.icons import ICO_SIZES, MASKABLE_EXTRA_PADDING, MASKABLE_ICON, PNG_ICONS
 
 
 def test_png_icon_filenames_and_sizes() -> None:

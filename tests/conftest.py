@@ -16,9 +16,5 @@ def png_source(tmp_path: Path) -> Path:
 @pytest.fixture
 def svg_source(tmp_path: Path) -> Path:
     path = tmp_path / "logo.svg"
-    path.write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">'
-        '<circle cx="50" cy="50" r="40" fill="#e74c3c"/></svg>',
-        encoding="utf-8",
-    )
+    path.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="40" fill="#e74c3c"/></svg>', encoding="utf-8")
     return path
